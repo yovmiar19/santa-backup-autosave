@@ -6,15 +6,17 @@ skipped (no PC-browser/Infinall access in this scheduled run) and
 that is disclosed here and in the README.
 """
 
-import os
+from pathlib import Path
 
 LINE = "Autosave: Santa's backup reindeer, quietly saving Christmas every 30 seconds."
+OUTPUT = Path("/output/entry.txt")
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    # Guard the brief's limits so a future edit cannot silently break them.
+    assert 1 <= len(LINE) <= 160 and LINE.strip() == LINE
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
